@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!--
+    ForgeLight — Java 25 + Spring Shell (ADR-0004).
+    This pom is the M0 "rich scaffolding" surface: it carries the COMPLETE set
+    of M0 dependencies up front so later slices are purely additive in their
+    own packages and never need to touch this file (see
+    .scratch/m0-scaffolding/BUILD-PLAN.md).
+  -->
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>4.0.7</version>
+    <relativePath/>
+  </parent>
+
+  <groupId>dev.forgelight</groupId>
+  <artifactId>forgelight</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  <name>forgelight</name>
+  <description>Autonomous multi-repo software factory orchestrator</description>
+
+  <properties>
+    <java.version>25</java.version>
+    <spring-shell.version>4.0.3</spring-shell.version>
+    <sqlite-jdbc.version>3.53.2.0</sqlite-jdbc.version>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <!-- Spring Shell BOM: aligns spring-shell-* artifacts (ADR-0004). -->
+      <dependency>
+        <groupId>org.springframework.shell</groupId>
+        <artifactId>spring-shell-dependencies</artifactId>
+        <version>${spring-shell.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+    <!-- CLI substrate: the full command surface (forgelight <command>). -->
+    <dependency>
+      <groupId>org.springframework.shell</groupId>
+      <artifactId>spring-shell-starter</artifactId>
+    </dependency>
+
+    <!-- State store: single-file SQLite via JDBC (ADR-0005, core/state). -->
+    <dependency>
+      <groupId>org.xerial</groupId>
+      <artifactId>sqlite-jdbc</artifactId>
+      <version>${sqlite-jdbc.version}</version>
+    </dependency>
+
+    <!-- Registry: forgelight.yaml loading with line-aware errors (registry/). -->
+    <dependency>
+      <groupId>com.fasterxml.jackson.dataformat</groupId>
+      <artifactId>jackson-dataformat-yaml</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.fasterxml.jackson.datatype</groupId>
+      <artifactId>jackson-datatype-jsr310</artifactId>
+    </dependency>
+
+    <!-- Test: JUnit 5, AssertJ, Mockito. -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <!-- Test: Spring Shell's programmatic test client (@ShellTest). -->
+    <dependency>
+      <groupId>org.springframework.shell</groupId>
+      <artifactId>spring-shell-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <!-- Test: ArchUnit enforces design-conformance rules (ADR-0030). -->
+    <dependency>
+      <groupId>com.tngtech.archunit</groupId>
+      <artifactId>archunit-junit5</artifactId>
+      <version>1.4.1</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>

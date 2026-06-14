@@ -1,0 +1,6 @@
+repos:
+  the-service:
+    remote: git@gitlab.com:acme/the-service.git
+    role: service
+   check: make test
+      bad-indent: oops

@@ -1,0 +1,44 @@
+# A complete, valid forgelight.yaml exercising every section.
+repos:
+  payments-service:
+    remote: git@gitlab.com:acme/payments-service.git
+    role: service
+    check: ./gradlew test
+  payments-contracts:
+    remote: git@gitlab.com:acme/payments-contracts.git
+    role: contracts
+    check: ./gradlew check
+    team-conventions: team-conventions.yaml
+  web-client:
+    remote: git@gitlab.com:acme/web-client.git
+    role: client
+    check: npm test
+
+environments:
+  dev:
+    base-url: https://dev.acme.example
+    deployment-detection: gitlab-deployments
+
+concurrency:
+  global: 4
+  per-story: 2
+
+cost-ceiling:
+  per-story-usd: 25
+  soft-threshold-pct: 0.8
+
+models:
+  default: claude-sonnet
+  by-role:
+    contracts: claude-opus
+    qa-automation: claude-haiku
+
+naming:
+  story-branch: forgelight/story/{key}
+  slice-branch: forgelight/slice/{key}
+  commit-ref-trailer: "REF: {key}"
+
+jira-workflow:
+  states:
+    done: Done
+    in-review: In Review

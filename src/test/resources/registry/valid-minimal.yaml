@@ -1,0 +1,17 @@
+# Minimal valid config: no naming, environments, or jira-workflow sections.
+# Naming must fall back to the ADR-0019 defaults.
+repos:
+  the-service:
+    remote: git@gitlab.com:acme/the-service.git
+    role: service
+    check: make test
+
+concurrency:
+  global: 2
+  per-story: 1
+
+cost-ceiling:
+  per-story-usd: 10
+
+models:
+  default: claude-sonnet

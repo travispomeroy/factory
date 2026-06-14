@@ -1,0 +1,15 @@
+repos:
+  the-service:
+    remote: git@gitlab.com:acme/the-service.git
+    role: backend
+    check: make test
+
+concurrency:
+  global: 2
+  per-story: 1
+
+cost-ceiling:
+  per-story-usd: 10
+
+models:
+  default: claude-sonnet
